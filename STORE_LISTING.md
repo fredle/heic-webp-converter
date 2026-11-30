@@ -66,7 +66,7 @@ Photo & video > Photo editing (or Utilities & tools > File managers if not offer
 
 Freemium, from v0.1.1. Free: three photos per run. Optional one-off unlock
 for unlimited batches (£4.99), bought on our website at
-https://heic.leatham.net/buy. Store policy 10.8.4 requires this to be stated
+https://heic.highbough.org/buy. Store policy 10.8.4 requires this to be stated
 in the description, and the age rating answer "Does the app allow users to
 purchase digital goods?" to be Yes.
 
@@ -78,7 +78,7 @@ in %LOCALAPPDATA%\HeicWebpConverter\settings.json. Nothing else is kept.
 Network: a version check against GitHub Releases about once a day, which the
 user can turn off. No images, file names or usage data are sent anywhere.
 
-Feedback: the "What would make this better?" link in the window lets you send the developer a short note. Only the note, the app's name and version, and the platform are sent, to the developer's server at feedback.leatham.net, and only when you press Send. No name, email address or device identifier is sent, and the server does not keep IP addresses. Notes are used only to improve the app and are never shared or sold.
+Feedback: the "What would make this better?" link in the window lets you send the developer a short note. Only the note, the app's name and version, and the platform are sent, to the developer's server at feedback.highbough.org, and only when you press Send. No name, email address or device identifier is sent, and the server does not keep IP addresses. Notes are used only to improve the app and are never shared or sold.
 
 ## Screenshot ideas
 

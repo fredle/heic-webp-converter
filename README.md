@@ -45,7 +45,7 @@ chosen from the browser's `Accept-Language`.
 ## Free and unlocked
 
 Every feature is free. A free run converts three photos at a time, and a
-one-off unlock (£4.99, at https://heic.leatham.net/buy) removes the limit. A licence key is the buyer's email signed by the
+one-off unlock (£4.99, at https://heic.highbough.org/buy) removes the limit. A licence key is the buyer's email signed by the
 licence server and is checked offline. If `BUY_URL` in `src/license.rs` is emptied, there is no
 limit at all.
 
