@@ -12,10 +12,9 @@
 
 Add-Type -AssemblyName System.Drawing
 
-# The tile's gradient, top-left to bottom-right: the app's accent, lighter to
-# deeper. Keep them close in hue; the mark on top is white.
-$TileTop    = [System.Drawing.Color]::FromArgb(255, 42,170,140)
-$TileBottom = [System.Drawing.Color]::FromArgb(255, 16,106,86)
+# The tile's gradient, top-left to bottom-right: flat brand cream (both equal).
+$TileTop    = [System.Drawing.Color]::FromArgb(255, 243, 234, 216)
+$TileBottom = [System.Drawing.Color]::FromArgb(255, 243, 234, 216)
 
 function New-RoundRect([single]$x, [single]$y, [single]$w, [single]$h, [single]$r) {
     $p = [System.Drawing.Drawing2D.GraphicsPath]::new()
@@ -28,31 +27,43 @@ function New-RoundRect([single]$x, [single]$y, [single]$w, [single]$h, [single]$
     $p
 }
 
-# HEIC & WebP Converter's mark: a picture (sun and hills) with a convert arrow.
+# HEIC & WebP Converter's mark: two photo prints, a gold one behind a green one
+# tilted over it, the green print carrying a cream sun and hills. Flat colour
+# on a cream tile, no white glyph, no gradient.
 function Draw-Mark($g, [single]$left, [single]$top, [single]$size) {
-    $white = [System.Drawing.Color]::White
-    $pen = [System.Drawing.Pen]::new($white, [single]($size * 0.08))
-    $pen.LineJoin = 'Round'
-    $g.DrawPath($pen, (New-RoundRect ($left + $size * 0.04) ($top + $size * 0.08) ($size * 0.92) ($size * 0.58) ($size * 0.12)))
-    $b = [System.Drawing.SolidBrush]::new($white)
-    $g.FillEllipse($b, [single]($left + $size * 0.60), [single]($top + $size * 0.20), [single]($size * 0.15), [single]($size * 0.15))
-    $hills = [System.Drawing.PointF[]]@(
-        [System.Drawing.PointF]::new($left + $size * 0.13, $top + $size * 0.58),
-        [System.Drawing.PointF]::new($left + $size * 0.36, $top + $size * 0.30),
-        [System.Drawing.PointF]::new($left + $size * 0.52, $top + $size * 0.48),
-        [System.Drawing.PointF]::new($left + $size * 0.62, $top + $size * 0.40),
-        [System.Drawing.PointF]::new($left + $size * 0.87, $top + $size * 0.58))
-    $g.FillPolygon($b, $hills)
-    # convert arrow below
-    $ap = [System.Drawing.Pen]::new($white, [single]($size * 0.09))
-    $ap.StartCap = 'Round'; $ap.Width = [single]($size * 0.10)
-    $g.DrawLine($ap, $left + $size * 0.30, $top + $size * 0.90, $left + $size * 0.66, $top + $size * 0.90)
-    $head = [System.Drawing.PointF[]]@(
-        [System.Drawing.PointF]::new($left + $size * 0.58, $top + $size * 0.77),
-        [System.Drawing.PointF]::new($left + $size * 0.88, $top + $size * 0.90),
-        [System.Drawing.PointF]::new($left + $size * 0.58, $top + $size * 1.03))
-    $g.FillPolygon($b, $head)
-    $ap.Dispose(); $b.Dispose(); $pen.Dispose()
+    $green = [System.Drawing.Color]::FromArgb(255, 31, 74, 58)
+    $gold  = [System.Drawing.Color]::FromArgb(255, 242, 177, 59)
+    $cream = [System.Drawing.Color]::FromArgb(255, 243, 234, 216)
+    $sprig = [System.Drawing.Color]::FromArgb(255, 169, 208, 142)
+    $cx = $left + $size / 2; $cy = $top + $size / 2
+    $state = $g.Save()
+    $g.TranslateTransform($cx, $cy)
+    # back print (gold), tilted one way
+    $g.RotateTransform(-12)
+    $bb = [System.Drawing.SolidBrush]::new($gold)
+    $g.FillPath($bb, (New-RoundRect (-$size * 0.40) (-$size * 0.46) ($size * 0.74) ($size * 0.80) ($size * 0.10)))
+    $g.Restore($state)
+    $g.TranslateTransform($cx, $cy)
+    $g.RotateTransform(7)
+    $fb = [System.Drawing.SolidBrush]::new($green)
+    $g.FillPath($fb, (New-RoundRect (-$size * 0.34) (-$size * 0.38) ($size * 0.74) ($size * 0.80) ($size * 0.10)))
+    # inside the green print: sun and two hills
+    $x0 = -$size * 0.34; $y0 = -$size * 0.38; $w = $size * 0.74; $h = $size * 0.80
+    $cb = [System.Drawing.SolidBrush]::new($cream)
+    $g.FillEllipse($cb, [single]($x0 + $w * 0.58), [single]($y0 + $h * 0.14), [single]($w * 0.22), [single]($w * 0.22))
+    $sb = [System.Drawing.SolidBrush]::new($sprig)
+    $far = [System.Drawing.PointF[]]@(
+        [System.Drawing.PointF]::new($x0 + $w * 0.30, $y0 + $h * 0.80),
+        [System.Drawing.PointF]::new($x0 + $w * 0.62, $y0 + $h * 0.50),
+        [System.Drawing.PointF]::new($x0 + $w * 0.96, $y0 + $h * 0.80))
+    $g.FillPolygon($sb, $far)
+    $near = [System.Drawing.PointF[]]@(
+        [System.Drawing.PointF]::new($x0 + $w * 0.04, $y0 + $h * 0.80),
+        [System.Drawing.PointF]::new($x0 + $w * 0.36, $y0 + $h * 0.42),
+        [System.Drawing.PointF]::new($x0 + $w * 0.68, $y0 + $h * 0.80))
+    $g.FillPolygon($cb, $near)
+    $g.Restore($state)
+    $bb.Dispose(); $fb.Dispose(); $cb.Dispose(); $sb.Dispose()
 }
 
 # ------------------------------------------------------- Factory plumbing
@@ -70,7 +81,7 @@ function New-IconBitmap([int]$size, [bool]$rounded) {
     else { $g.FillRectangle($brush, 0, 0, $s, $s) }
     # The mark sits in the middle 60% of the tile, or 50% of the full-bleed
     # logo, which the Store crops and overlays more tightly.
-    $span = if ($rounded) { 0.60 } else { 0.50 }
+    $span = if ($rounded) { 0.84 } else { 0.64 }
     $markSize = $s * $span
     $origin = ($s - $markSize) / 2
     Draw-Mark $g ([single]$origin) ([single]$origin) ([single]$markSize)
