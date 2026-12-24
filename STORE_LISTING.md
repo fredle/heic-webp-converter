@@ -44,7 +44,7 @@ No account, no ads, no telemetry.
 - Never overwrites an existing file
 - Keeps photo orientation and file date
 - Converts several photos at once using every processor core
-- Tells you which free Microsoft extension is missing, with a direct link
+- Tells you which Microsoft extension is missing, with a direct link
 - No account, no ads, no telemetry
 - Installs without admin rights and updates itself
 
@@ -75,7 +75,7 @@ purchase digital goods?" to be Yes.
 Stored locally: settings (output format, quality, output folder, licence key)
 in %LOCALAPPDATA%\HeicWebpConverter\settings.json. Nothing else is kept.
 
-Network: a version check against GitHub Releases about once a day, which the
+Network: a version check against dl.highbough.org about once a day, which the
 user can turn off. No images, file names or usage data are sent anywhere.
 
 Feedback: the "What would make this better?" link in the window lets you send the developer a short note. Only the note, the app's name and version, and the platform are sent, to the developer's server at feedback.highbough.org, and only when you press Send. No name, email address or device identifier is sent, and the server does not keep IP addresses. Notes are used only to improve the app and are never shared or sold.
